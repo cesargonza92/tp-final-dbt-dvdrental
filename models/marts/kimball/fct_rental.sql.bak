@@ -1,0 +1,20 @@
+with r as (
+  select * from {{ ref('stg_rental') }}
+),
+i as (
+  select inventory_id, film_id, store_id
+  from {{ ref('stg_inventory') }}
+),
+joined as (
+  select
+    r.rental_id as rental_key,
+    r.rental_date,
+    r.return_date,
+    r.customer_id as customer_key,
+    i.film_id as film_key,
+    i.store_id,
+    r.staff_id
+  from r
+  join i on r.inventory_id = i.inventory_id
+)
+select * from joined
