@@ -10,17 +10,16 @@ int_*
 ↓  
 dim_*  
 ↓  
-fact_*  
+fct_*  
 ↓  
-agg_*  
+obt_*  
 
 ## Esquema de resultados
 analytics
 
 ## Modelo principal
-- fact_payments (grano: payment_id)
-- agg_sales_monthly
-- obt_sales 
+- fct_payments 
+- obt_rentals
 
 ## Ejecutar
 
