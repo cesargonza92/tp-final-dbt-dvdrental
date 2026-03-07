@@ -48,30 +48,35 @@ models:
     columns:
       - name: rental_key
         tests: [not_null, unique]
+
       - name: customer_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_customer')
                 field: customer_key
+
       - name: film_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_film')
                 field: film_key
+
       - name: store_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_store')
                 field: store_key
+
       - name: staff_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_staff')
                 field: staff_key
+
       - name: rental_date_key
         tests:
           - relationships:
@@ -84,24 +89,28 @@ models:
     columns:
       - name: payment_key
         tests: [not_null, unique]
+
       - name: amount
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               arguments:
                 min_value: 0
                 strictly: false
+
       - name: customer_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_customer')
                 field: customer_key
+
       - name: staff_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_staff')
                 field: staff_key
+
   - name: dim_category
     columns:
       - name: category_key
@@ -141,6 +150,7 @@ models:
               arguments:
                 to: ref('dim_actor')
                 field: actor_key
+
   - name: obt_rentals
     description: Denormalized table containing rental level analytics.
     tests:
@@ -150,40 +160,54 @@ models:
     columns:
       - name: rental_key
         tests: [not_null, unique]
+
       - name: total_paid
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               arguments:
                 min_value: 0
                 strictly: false
+
       - name: customer_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_customer')
                 field: customer_key
+
       - name: film_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_film')
                 field: film_key
+
   - name: obt_film_performance
     columns:
       - name: film_key
         tests: [not_null, unique]
+
       - name: total_revenue
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               arguments:
                 min_value: 0
                 strictly: false
+
       - name: total_rentals
         tests:
           - dbt_expectations.expect_column_values_to_be_between:
               arguments:
                 min_value: 0
                 strictly: false
+
+  - name: customer_favorite_category
+    columns:
+      - name: customer_key
+        tests:
+          - not_null
+          - unique
+
   - name: obt_customer_value
     columns:
       - name: customer_key
@@ -202,15 +226,7 @@ models:
               arguments:
                 min_value: 0
                 strictly: false
-  - name: customer_favorite_category
-    columns:
-      - name: customer_key
-        tests:
-          - not_null
-          - unique
 
-  - name: obt_customer_value
-    columns:
       - name: favorite_category_key
         tests:
           - relationships:

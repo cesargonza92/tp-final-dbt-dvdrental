@@ -1,6 +1,8 @@
-name: 'tpfinal_dbt'
-version: '1.0.0'
-profile: tpfinal_dbt
+name: "tpfinal_dbt"
+version: "1.0"
+config-version: 2
+
+profile: "tpfinal_dbt"
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -15,19 +17,16 @@ clean-targets:
   - "dbt_packages"
 
 models:
-
-  tp_final_dbt_dvdrental:
-
+  tpfinal_dbt:
     staging:
       +materialized: view
       +schema: staging
 
     marts:
-
       kimball:
         +materialized: table
-        +schema: analytics
+        +schema: marts_kimball
 
       obt:
         +materialized: table
-        +schema: analytics
+        +schema: marts_obt
