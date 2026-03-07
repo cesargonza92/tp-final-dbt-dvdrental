@@ -39,6 +39,7 @@ models:
         tests: [not_null, unique]
 
   - name: fct_rental
+    description: Fact table representing rental transactions.
     tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
           arguments:
@@ -78,6 +79,7 @@ models:
                 field: date_key
 
   - name: fct_payment
+    description: Fact table containing payment transactions.
     columns:
       - name: payment_key
         tests: [not_null, unique]
@@ -198,3 +200,18 @@ models:
               arguments:
                 min_value: 0
                 strictly: false
+  - name: customer_favorite_category
+    columns:
+      - name: customer_key
+        tests:
+          - not_null
+          - unique
+
+  - name: obt_customer_value
+    columns:
+      - name: favorite_category_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_category')
+                field: category_key

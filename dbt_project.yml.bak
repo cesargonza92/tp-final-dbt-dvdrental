@@ -29,8 +29,8 @@
 # In this example config, we tell dbt to build all models in the example/
 # directory as views. These settings can be overridden in the individual model
 # files using the `{{ config(...) }}` macro.
-name: tpfinal_dbt
-version: "1.0.0"
+name: 'tpfinal_dbt'
+version: '1.0.0'
 profile: tpfinal_dbt
 
 model-paths: ["models"]

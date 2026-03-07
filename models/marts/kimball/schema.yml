@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: dim_customer
+    description: Customer dimension.
     columns:
       - name: customer_key
         tests: [not_null, unique]
@@ -39,6 +40,7 @@ models:
         tests: [not_null, unique]
 
   - name: fct_rental
+    description: Fact table representing rental transactions.
     tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
           arguments:
@@ -78,6 +80,7 @@ models:
                 field: date_key
 
   - name: fct_payment
+    description: Fact table containing payment transactions.
     columns:
       - name: payment_key
         tests: [not_null, unique]
@@ -139,6 +142,7 @@ models:
                 to: ref('dim_actor')
                 field: actor_key
   - name: obt_rentals
+    description: Denormalized table containing rental level analytics.
     tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
           arguments:
