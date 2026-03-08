@@ -38,7 +38,7 @@ select
   coalesce(p.payment_count, 0) as payment_count,
   coalesce(p.total_paid, 0) as total_paid,
   p.first_payment_ts,
-  p.last_payment_ts
-
+  p.last_payment_ts,
+  case when coalesce(p.total_paid, 0) > 0 then true else false end as is_paid
 from base b
 left join p on b.rental_key = p.rental_key

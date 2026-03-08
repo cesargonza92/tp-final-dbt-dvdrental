@@ -34,6 +34,8 @@ select
   strftime(date_day, '%A') as day_name,
   strftime(date_day, '%B') as month_name,
   extract(quarter from date_day) as quarter,
-  case when extract(dow from date_day) in (0,6) then true else false end as is_weekend
+  case when extract(dow from date_day) in (0,6) then true else false end as is_weekend,
+  strftime(date_day, '%Y-%m') as year_month,
+  date_trunc('month', date_day) as month_start_date
 from dates
 order by date_key

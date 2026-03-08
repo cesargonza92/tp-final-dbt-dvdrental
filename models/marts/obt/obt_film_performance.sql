@@ -29,10 +29,11 @@ select
     film_act.actor_count,
 
     -- Métricas
-    count(rentals.rental_key) as total_rentals,
-    sum(rentals.total_paid) as total_revenue,
-    avg(rentals.rental_days) as avg_rental_days,
-    avg(rentals.total_paid) as avg_revenue_per_rental
+	count(rentals.rental_key) as total_rentals,
+	coalesce(sum(rentals.total_paid), 0) as total_revenue,
+	avg(rentals.rental_days) as avg_rental_days,
+	coalesce(avg(rentals.total_paid), 0) as avg_revenue_per_rental,
+	case when count(rentals.rental_key) > 0 then true else false end as is_rented
 
 from film
 left join rentals on film.film_key = rentals.film_key

@@ -15,7 +15,7 @@ country as (
 
 select
   s.store_id as store_key,
-  s.manager_staff_id,
+  s.manager_staff_id as manager_staff_key,
 
   a.address_id,
   a.address,

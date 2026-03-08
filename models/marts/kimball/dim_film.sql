@@ -8,5 +8,6 @@ select
   rental_duration,
   rental_rate,
   length,
-  replacement_cost
+  replacement_cost,
+  release_year
 from {{ ref('stg_film') }}

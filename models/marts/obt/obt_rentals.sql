@@ -79,7 +79,14 @@ select
     date_dim.month_name,
     date_dim.quarter,
     date_dim.day_name,
-    date_dim.is_weekend
+    date_dim.is_weekend,
+	fct.rental_date_key,
+	fct.return_date_key,
+	fct.is_paid,
+	date_dim.date_key,
+	date_dim.day,
+	date_dim.day_of_week,
+	date_dim.year || '-' || lpad(cast(date_dim.month as varchar), 2, '0') as year_month,
 
 from fct
 join cust on fct.customer_key = cust.customer_key
